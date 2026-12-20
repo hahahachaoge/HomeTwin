@@ -1,0 +1,16 @@
+*.sqlite*
+*.db*
+.env*
+*.pem
+*.key
+*.log
+*.mp4
+*.gguf
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/
+.idea/

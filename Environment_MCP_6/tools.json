@@ -1,0 +1,2022 @@
+{
+  "tools": [
+    {
+      "name": "get_home_state",
+      "description": "读取模拟家庭物理状态。仅首次使用 init=true 初始化。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "home_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "init": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "home_id",
+          "init"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "enum": [
+                  true
+                ]
+              },
+              "status": {
+                "enum": [
+                  "snapshot"
+                ]
+              },
+              "home_id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "minute": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "simulated": {
+                "enum": [
+                  true
+                ]
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "rooms": {
+                    "type": "object",
+                    "properties": {
+                      "study": {
+                        "type": "object",
+                        "properties": {
+                          "temperature": {
+                            "type": "number"
+                          },
+                          "brightness": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "power": {
+                            "type": "boolean"
+                          },
+                          "setpoint": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 22,
+                                "maximum": 30
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "temperature",
+                          "brightness",
+                          "power",
+                          "setpoint"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "living": {
+                        "type": "object",
+                        "properties": {
+                          "temperature": {
+                            "type": "number"
+                          },
+                          "brightness": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "power": {
+                            "type": "boolean"
+                          },
+                          "setpoint": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 22,
+                                "maximum": 30
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "temperature",
+                          "brightness",
+                          "power",
+                          "setpoint"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "study",
+                      "living"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "tariff_yuan_per_kwh": {
+                    "type": "number"
+                  },
+                  "outdoor_c": {
+                    "type": "number"
+                  },
+                  "total": {
+                    "type": "object",
+                    "properties": {
+                      "energy_kwh": {
+                        "type": "number"
+                      },
+                      "cost_yuan": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "energy_kwh",
+                      "cost_yuan"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "rooms",
+                  "tariff_yuan_per_kwh",
+                  "outdoor_c",
+                  "total"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "ok",
+              "status",
+              "home_id",
+              "revision",
+              "minute",
+              "simulated",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "enum": [
+                  false
+                ]
+              },
+              "status": {
+                "enum": [
+                  "error"
+                ]
+              },
+              "home_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "revision": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "minute": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "simulated": {
+                "enum": [
+                  true
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "enum": [
+                      "INVALID_ARGUMENT",
+                      "HOME_NOT_FOUND",
+                      "REVISION_CONFLICT",
+                      "COMMAND_ID_REUSED",
+                      "RECEIPT_NOT_FOUND",
+                      "LIMIT_REACHED",
+                      "INTERNAL_ERROR"
+                    ]
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "retryable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "code",
+                  "message",
+                  "retryable"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "ok",
+              "status",
+              "home_id",
+              "revision",
+              "minute",
+              "simulated",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_radar_observation",
+      "description": "读取指定房间当前版本最近一次雷达结果。不得推断住户意图。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "home_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "room": {
+            "type": "string",
+            "enum": [
+              "living",
+              "study"
+            ]
+          }
+        },
+        "required": [
+          "home_id",
+          "expected_revision",
+          "room"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "enum": [
+                  true
+                ]
+              },
+              "status": {
+                "enum": [
+                  "observation"
+                ]
+              },
+              "home_id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "minute": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "simulated": {
+                "enum": [
+                  true
+                ]
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "room": {
+                    "type": "string",
+                    "enum": [
+                      "living",
+                      "study"
+                    ]
+                  },
+                  "sample_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source": {
+                    "enum": [
+                      "RADHOME",
+                      "none"
+                    ]
+                  },
+                  "observed_minute": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2147483647
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "activity": {
+                    "enum": [
+                      "active",
+                      "unknown"
+                    ]
+                  },
+                  "occupied": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "confidence": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "transition": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "stale": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "room",
+                  "sample_id",
+                  "source",
+                  "observed_minute",
+                  "activity",
+                  "occupied",
+                  "confidence",
+                  "transition",
+                  "stale"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "ok",
+              "status",
+              "home_id",
+              "revision",
+              "minute",
+              "simulated",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "enum": [
+                  false
+                ]
+              },
+              "status": {
+                "enum": [
+                  "error"
+                ]
+              },
+              "home_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "revision": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "minute": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "simulated": {
+                "enum": [
+                  true
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "enum": [
+                      "INVALID_ARGUMENT",
+                      "HOME_NOT_FOUND",
+                      "REVISION_CONFLICT",
+                      "COMMAND_ID_REUSED",
+                      "RECEIPT_NOT_FOUND",
+                      "LIMIT_REACHED",
+                      "INTERNAL_ERROR"
+                    ]
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "retryable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "code",
+                  "message",
+                  "retryable"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "ok",
+              "status",
+              "home_id",
+              "revision",
+              "minute",
+              "simulated",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "control_light",
+      "description": "工作流确认后，模拟设置单个房间灯光亮度。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "home_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "command_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "room": {
+            "type": "string",
+            "enum": [
+              "living",
+              "study"
+            ]
+          },
+          "plan_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "brightness": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "home_id",
+          "expected_revision",
+          "command_id",
+          "room",
+          "plan_id",
+          "brightness"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "enum": [
+                  true
+                ]
+              },
+              "status": {
+                "enum": [
+                  "applied"
+                ]
+              },
+              "home_id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "minute": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "simulated": {
+                "enum": [
+                  true
+                ]
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "command_id": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                  },
+                  "plan_id": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                  },
+                  "room": {
+                    "type": "string",
+                    "enum": [
+                      "living",
+                      "study"
+                    ]
+                  },
+                  "device": {
+                    "enum": [
+                      "light",
+                      "ac"
+                    ]
+                  },
+                  "before": {
+                    "type": "object",
+                    "properties": {
+                      "temperature": {
+                        "type": "number"
+                      },
+                      "brightness": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "power": {
+                        "type": "boolean"
+                      },
+                      "setpoint": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 22,
+                            "maximum": 30
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "temperature",
+                      "brightness",
+                      "power",
+                      "setpoint"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "after": {
+                    "type": "object",
+                    "properties": {
+                      "temperature": {
+                        "type": "number"
+                      },
+                      "brightness": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "power": {
+                        "type": "boolean"
+                      },
+                      "setpoint": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 22,
+                            "maximum": 30
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "temperature",
+                      "brightness",
+                      "power",
+                      "setpoint"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "applied_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "applied_minute": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "changed": {
+                    "type": "boolean"
+                  },
+                  "real_device_calls": {
+                    "enum": [
+                      0
+                    ]
+                  }
+                },
+                "required": [
+                  "command_id",
+                  "plan_id",
+                  "room",
+                  "device",
+                  "before",
+                  "after",
+                  "applied_revision",
+                  "applied_minute",
+                  "changed",
+                  "real_device_calls"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "ok",
+              "status",
+              "home_id",
+              "revision",
+              "minute",
+              "simulated",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "enum": [
+                  false
+                ]
+              },
+              "status": {
+                "enum": [
+                  "error"
+                ]
+              },
+              "home_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "revision": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "minute": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "simulated": {
+                "enum": [
+                  true
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "enum": [
+                      "INVALID_ARGUMENT",
+                      "HOME_NOT_FOUND",
+                      "REVISION_CONFLICT",
+                      "COMMAND_ID_REUSED",
+                      "RECEIPT_NOT_FOUND",
+                      "LIMIT_REACHED",
+                      "INTERNAL_ERROR"
+                    ]
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "retryable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "code",
+                  "message",
+                  "retryable"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "ok",
+              "status",
+              "home_id",
+              "revision",
+              "minute",
+              "simulated",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "control_ac",
+      "description": "工作流确认后，模拟设置空调。关机省略 setpoint。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "home_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "command_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "room": {
+            "type": "string",
+            "enum": [
+              "living",
+              "study"
+            ]
+          },
+          "plan_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "power": {
+            "type": "boolean"
+          },
+          "setpoint": {
+            "type": "integer",
+            "minimum": 22,
+            "maximum": 30
+          }
+        },
+        "required": [
+          "home_id",
+          "expected_revision",
+          "command_id",
+          "room",
+          "plan_id",
+          "power"
+        ],
+        "additionalProperties": false,
+        "if": {
+          "properties": {
+            "power": {
+              "const": true
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "setpoint"
+          ]
+        },
+        "else": {
+          "not": {
+            "required": [
+              "setpoint"
+            ]
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "enum": [
+                  true
+                ]
+              },
+              "status": {
+                "enum": [
+                  "applied"
+                ]
+              },
+              "home_id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "minute": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "simulated": {
+                "enum": [
+                  true
+                ]
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "command_id": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                  },
+                  "plan_id": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                  },
+                  "room": {
+                    "type": "string",
+                    "enum": [
+                      "living",
+                      "study"
+                    ]
+                  },
+                  "device": {
+                    "enum": [
+                      "light",
+                      "ac"
+                    ]
+                  },
+                  "before": {
+                    "type": "object",
+                    "properties": {
+                      "temperature": {
+                        "type": "number"
+                      },
+                      "brightness": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "power": {
+                        "type": "boolean"
+                      },
+                      "setpoint": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 22,
+                            "maximum": 30
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "temperature",
+                      "brightness",
+                      "power",
+                      "setpoint"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "after": {
+                    "type": "object",
+                    "properties": {
+                      "temperature": {
+                        "type": "number"
+                      },
+                      "brightness": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "power": {
+                        "type": "boolean"
+                      },
+                      "setpoint": {
+                        "anyOf": [
+                          {
+                            "type": "integer",
+                            "minimum": 22,
+                            "maximum": 30
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "temperature",
+                      "brightness",
+                      "power",
+                      "setpoint"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "applied_revision": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "applied_minute": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  "changed": {
+                    "type": "boolean"
+                  },
+                  "real_device_calls": {
+                    "enum": [
+                      0
+                    ]
+                  }
+                },
+                "required": [
+                  "command_id",
+                  "plan_id",
+                  "room",
+                  "device",
+                  "before",
+                  "after",
+                  "applied_revision",
+                  "applied_minute",
+                  "changed",
+                  "real_device_calls"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "ok",
+              "status",
+              "home_id",
+              "revision",
+              "minute",
+              "simulated",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "enum": [
+                  false
+                ]
+              },
+              "status": {
+                "enum": [
+                  "error"
+                ]
+              },
+              "home_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "revision": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "minute": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "simulated": {
+                "enum": [
+                  true
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "enum": [
+                      "INVALID_ARGUMENT",
+                      "HOME_NOT_FOUND",
+                      "REVISION_CONFLICT",
+                      "COMMAND_ID_REUSED",
+                      "RECEIPT_NOT_FOUND",
+                      "LIMIT_REACHED",
+                      "INTERNAL_ERROR"
+                    ]
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "retryable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "code",
+                  "message",
+                  "retryable"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "ok",
+              "status",
+              "home_id",
+              "revision",
+              "minute",
+              "simulated",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "advance_environment",
+      "description": "推进虚拟时间并结算电费，遇新雷达事件提前返回。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "home_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "expected_revision": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "command_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "minutes": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 240
+          }
+        },
+        "required": [
+          "home_id",
+          "expected_revision",
+          "command_id",
+          "minutes"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "enum": [
+                  true
+                ]
+              },
+              "status": {
+                "enum": [
+                  "advanced"
+                ]
+              },
+              "home_id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "minute": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "simulated": {
+                "enum": [
+                  true
+                ]
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "command_id": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                  },
+                  "elapsed": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 240
+                  },
+                  "unconsumed": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 239
+                  },
+                  "delta": {
+                    "type": "object",
+                    "properties": {
+                      "energy_kwh": {
+                        "type": "number"
+                      },
+                      "cost_yuan": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "energy_kwh",
+                      "cost_yuan"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "total": {
+                    "type": "object",
+                    "properties": {
+                      "energy_kwh": {
+                        "type": "number"
+                      },
+                      "cost_yuan": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "energy_kwh",
+                      "cost_yuan"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "rooms": {
+                    "type": "object",
+                    "properties": {
+                      "study": {
+                        "type": "object",
+                        "properties": {
+                          "temperature": {
+                            "type": "number"
+                          },
+                          "brightness": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "power": {
+                            "type": "boolean"
+                          },
+                          "setpoint": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 22,
+                                "maximum": 30
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "temperature",
+                          "brightness",
+                          "power",
+                          "setpoint"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "living": {
+                        "type": "object",
+                        "properties": {
+                          "temperature": {
+                            "type": "number"
+                          },
+                          "brightness": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "power": {
+                            "type": "boolean"
+                          },
+                          "setpoint": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 22,
+                                "maximum": 30
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "temperature",
+                          "brightness",
+                          "power",
+                          "setpoint"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "study",
+                      "living"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "events": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "room": {
+                          "type": "string",
+                          "enum": [
+                            "living",
+                            "study"
+                          ]
+                        },
+                        "sample_id": {
+                          "anyOf": [
+                            {
+                              "type": "string",
+                              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "source": {
+                          "enum": [
+                            "RADHOME",
+                            "none"
+                          ]
+                        },
+                        "observed_minute": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 2147483647
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "activity": {
+                          "enum": [
+                            "active",
+                            "unknown"
+                          ]
+                        },
+                        "occupied": {
+                          "anyOf": [
+                            {
+                              "type": "boolean"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "confidence": {
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "transition": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "stale": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "room",
+                        "sample_id",
+                        "source",
+                        "observed_minute",
+                        "activity",
+                        "occupied",
+                        "confidence",
+                        "transition",
+                        "stale"
+                      ],
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "required": [
+                  "command_id",
+                  "elapsed",
+                  "unconsumed",
+                  "delta",
+                  "total",
+                  "rooms",
+                  "events"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "ok",
+              "status",
+              "home_id",
+              "revision",
+              "minute",
+              "simulated",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "enum": [
+                  false
+                ]
+              },
+              "status": {
+                "enum": [
+                  "error"
+                ]
+              },
+              "home_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "revision": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "minute": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "simulated": {
+                "enum": [
+                  true
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "enum": [
+                      "INVALID_ARGUMENT",
+                      "HOME_NOT_FOUND",
+                      "REVISION_CONFLICT",
+                      "COMMAND_ID_REUSED",
+                      "RECEIPT_NOT_FOUND",
+                      "LIMIT_REACHED",
+                      "INTERNAL_ERROR"
+                    ]
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "retryable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "code",
+                  "message",
+                  "retryable"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "ok",
+              "status",
+              "home_id",
+              "revision",
+              "minute",
+              "simulated",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "get_execution_feedback",
+      "description": "按控制指令编号查原回执和该房间当前读数，不推进时间。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "home_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          },
+          "command_id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          }
+        },
+        "required": [
+          "home_id",
+          "command_id"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "enum": [
+                  true
+                ]
+              },
+              "status": {
+                "enum": [
+                  "feedback"
+                ]
+              },
+              "home_id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "minute": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "simulated": {
+                "enum": [
+                  true
+                ]
+              },
+              "data": {
+                "type": "object",
+                "properties": {
+                  "receipt": {
+                    "type": "object",
+                    "properties": {
+                      "command_id": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                      },
+                      "plan_id": {
+                        "type": "string",
+                        "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                      },
+                      "room": {
+                        "type": "string",
+                        "enum": [
+                          "living",
+                          "study"
+                        ]
+                      },
+                      "device": {
+                        "enum": [
+                          "light",
+                          "ac"
+                        ]
+                      },
+                      "before": {
+                        "type": "object",
+                        "properties": {
+                          "temperature": {
+                            "type": "number"
+                          },
+                          "brightness": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "power": {
+                            "type": "boolean"
+                          },
+                          "setpoint": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 22,
+                                "maximum": 30
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "temperature",
+                          "brightness",
+                          "power",
+                          "setpoint"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "after": {
+                        "type": "object",
+                        "properties": {
+                          "temperature": {
+                            "type": "number"
+                          },
+                          "brightness": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "power": {
+                            "type": "boolean"
+                          },
+                          "setpoint": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 22,
+                                "maximum": 30
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "temperature",
+                          "brightness",
+                          "power",
+                          "setpoint"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "applied_revision": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2147483647
+                      },
+                      "applied_minute": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2147483647
+                      },
+                      "changed": {
+                        "type": "boolean"
+                      },
+                      "real_device_calls": {
+                        "enum": [
+                          0
+                        ]
+                      }
+                    },
+                    "required": [
+                      "command_id",
+                      "plan_id",
+                      "room",
+                      "device",
+                      "before",
+                      "after",
+                      "applied_revision",
+                      "applied_minute",
+                      "changed",
+                      "real_device_calls"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "current": {
+                    "type": "object",
+                    "properties": {
+                      "device": {
+                        "type": "object",
+                        "properties": {
+                          "temperature": {
+                            "type": "number"
+                          },
+                          "brightness": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 100
+                          },
+                          "power": {
+                            "type": "boolean"
+                          },
+                          "setpoint": {
+                            "anyOf": [
+                              {
+                                "type": "integer",
+                                "minimum": 22,
+                                "maximum": 30
+                              },
+                              {
+                                "type": "null"
+                              }
+                            ]
+                          }
+                        },
+                        "required": [
+                          "temperature",
+                          "brightness",
+                          "power",
+                          "setpoint"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "since_command": {
+                        "type": "object",
+                        "properties": {
+                          "energy_kwh": {
+                            "type": "number"
+                          },
+                          "cost_yuan": {
+                            "type": "number"
+                          }
+                        },
+                        "required": [
+                          "energy_kwh",
+                          "cost_yuan"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "device",
+                      "since_command"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "receipt",
+                  "current"
+                ],
+                "additionalProperties": false
+              },
+              "error": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "ok",
+              "status",
+              "home_id",
+              "revision",
+              "minute",
+              "simulated",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "ok": {
+                "enum": [
+                  false
+                ]
+              },
+              "status": {
+                "enum": [
+                  "error"
+                ]
+              },
+              "home_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "revision": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "minute": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 2147483647
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "simulated": {
+                "enum": [
+                  true
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "error": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "enum": [
+                      "INVALID_ARGUMENT",
+                      "HOME_NOT_FOUND",
+                      "REVISION_CONFLICT",
+                      "COMMAND_ID_REUSED",
+                      "RECEIPT_NOT_FOUND",
+                      "LIMIT_REACHED",
+                      "INTERNAL_ERROR"
+                    ]
+                  },
+                  "message": {
+                    "type": "string"
+                  },
+                  "retryable": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "code",
+                  "message",
+                  "retryable"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "ok",
+              "status",
+              "home_id",
+              "revision",
+              "minute",
+              "simulated",
+              "data",
+              "error"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,517 @@
+[
+  {
+    "params": {
+      "name": "get_home_state",
+      "arguments": {
+        "home_id": "demo_001",
+        "init": true
+      }
+    },
+    "expected": {
+      "ok": true,
+      "status": "snapshot",
+      "home_id": "demo_001",
+      "revision": 0,
+      "minute": 0,
+      "simulated": true,
+      "data": {
+        "rooms": {
+          "living": {
+            "temperature": 29,
+            "brightness": 100,
+            "power": true,
+            "setpoint": 24
+          },
+          "study": {
+            "temperature": 28,
+            "brightness": 100,
+            "power": true,
+            "setpoint": 24
+          }
+        },
+        "tariff_yuan_per_kwh": 0.6,
+        "outdoor_c": 32,
+        "total": {
+          "energy_kwh": 0.0,
+          "cost_yuan": 0.0
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "params": {
+      "name": "get_radar_observation",
+      "arguments": {
+        "home_id": "demo_001",
+        "expected_revision": 0,
+        "room": "study"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "status": "observation",
+      "home_id": "demo_001",
+      "revision": 0,
+      "minute": 0,
+      "simulated": true,
+      "data": {
+        "room": "study",
+        "sample_id": "A171",
+        "source": "RADHOME",
+        "observed_minute": 0,
+        "activity": "active",
+        "occupied": true,
+        "confidence": 1.0,
+        "transition": "坐到行走",
+        "stale": false
+      },
+      "error": null
+    }
+  },
+  {
+    "params": {
+      "name": "get_radar_observation",
+      "arguments": {
+        "home_id": "demo_001",
+        "expected_revision": 0,
+        "room": "living"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "status": "observation",
+      "home_id": "demo_001",
+      "revision": 0,
+      "minute": 0,
+      "simulated": true,
+      "data": {
+        "room": "living",
+        "source": "none",
+        "sample_id": null,
+        "observed_minute": null,
+        "activity": "unknown",
+        "occupied": null,
+        "confidence": null,
+        "transition": null,
+        "stale": true
+      },
+      "error": null
+    }
+  },
+  {
+    "params": {
+      "name": "control_light",
+      "arguments": {
+        "home_id": "demo_001",
+        "room": "living",
+        "plan_id": "p1",
+        "command_id": "c1",
+        "expected_revision": 0,
+        "brightness": 0
+      }
+    },
+    "expected": {
+      "ok": true,
+      "status": "applied",
+      "home_id": "demo_001",
+      "revision": 1,
+      "minute": 0,
+      "simulated": true,
+      "data": {
+        "command_id": "c1",
+        "plan_id": "p1",
+        "room": "living",
+        "device": "light",
+        "before": {
+          "temperature": 29,
+          "brightness": 100,
+          "power": true,
+          "setpoint": 24
+        },
+        "after": {
+          "temperature": 29,
+          "brightness": 0,
+          "power": true,
+          "setpoint": 24
+        },
+        "applied_revision": 1,
+        "applied_minute": 0,
+        "changed": true,
+        "real_device_calls": 0
+      },
+      "error": null
+    }
+  },
+  {
+    "params": {
+      "name": "control_ac",
+      "arguments": {
+        "home_id": "demo_001",
+        "room": "living",
+        "plan_id": "p1",
+        "command_id": "c2",
+        "expected_revision": 1,
+        "power": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "status": "applied",
+      "home_id": "demo_001",
+      "revision": 2,
+      "minute": 0,
+      "simulated": true,
+      "data": {
+        "command_id": "c2",
+        "plan_id": "p1",
+        "room": "living",
+        "device": "ac",
+        "before": {
+          "temperature": 29,
+          "brightness": 0,
+          "power": true,
+          "setpoint": 24
+        },
+        "after": {
+          "temperature": 29,
+          "brightness": 0,
+          "power": false,
+          "setpoint": null
+        },
+        "applied_revision": 2,
+        "applied_minute": 0,
+        "changed": true,
+        "real_device_calls": 0
+      },
+      "error": null
+    }
+  },
+  {
+    "params": {
+      "name": "control_light",
+      "arguments": {
+        "home_id": "demo_001",
+        "room": "study",
+        "plan_id": "p1",
+        "command_id": "c3",
+        "expected_revision": 2,
+        "brightness": 85
+      }
+    },
+    "expected": {
+      "ok": true,
+      "status": "applied",
+      "home_id": "demo_001",
+      "revision": 3,
+      "minute": 0,
+      "simulated": true,
+      "data": {
+        "command_id": "c3",
+        "plan_id": "p1",
+        "room": "study",
+        "device": "light",
+        "before": {
+          "temperature": 28,
+          "brightness": 100,
+          "power": true,
+          "setpoint": 24
+        },
+        "after": {
+          "temperature": 28,
+          "brightness": 85,
+          "power": true,
+          "setpoint": 24
+        },
+        "applied_revision": 3,
+        "applied_minute": 0,
+        "changed": true,
+        "real_device_calls": 0
+      },
+      "error": null
+    }
+  },
+  {
+    "params": {
+      "name": "control_ac",
+      "arguments": {
+        "home_id": "demo_001",
+        "room": "study",
+        "plan_id": "p1",
+        "command_id": "c4",
+        "expected_revision": 3,
+        "power": true,
+        "setpoint": 25
+      }
+    },
+    "expected": {
+      "ok": true,
+      "status": "applied",
+      "home_id": "demo_001",
+      "revision": 4,
+      "minute": 0,
+      "simulated": true,
+      "data": {
+        "command_id": "c4",
+        "plan_id": "p1",
+        "room": "study",
+        "device": "ac",
+        "before": {
+          "temperature": 28,
+          "brightness": 85,
+          "power": true,
+          "setpoint": 24
+        },
+        "after": {
+          "temperature": 28,
+          "brightness": 85,
+          "power": true,
+          "setpoint": 25
+        },
+        "applied_revision": 4,
+        "applied_minute": 0,
+        "changed": true,
+        "real_device_calls": 0
+      },
+      "error": null
+    }
+  },
+  {
+    "params": {
+      "name": "get_execution_feedback",
+      "arguments": {
+        "home_id": "demo_001",
+        "command_id": "c4"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "status": "feedback",
+      "home_id": "demo_001",
+      "revision": 4,
+      "minute": 0,
+      "simulated": true,
+      "data": {
+        "receipt": {
+          "command_id": "c4",
+          "plan_id": "p1",
+          "room": "study",
+          "device": "ac",
+          "before": {
+            "temperature": 28,
+            "brightness": 85,
+            "power": true,
+            "setpoint": 24
+          },
+          "after": {
+            "temperature": 28,
+            "brightness": 85,
+            "power": true,
+            "setpoint": 25
+          },
+          "applied_revision": 4,
+          "applied_minute": 0,
+          "changed": true,
+          "real_device_calls": 0
+        },
+        "current": {
+          "device": {
+            "temperature": 28,
+            "brightness": 85,
+            "power": true,
+            "setpoint": 25
+          },
+          "since_command": {
+            "energy_kwh": 0.0,
+            "cost_yuan": 0.0
+          }
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "params": {
+      "name": "advance_environment",
+      "arguments": {
+        "home_id": "demo_001",
+        "minutes": 20,
+        "expected_revision": 4,
+        "command_id": "tick1"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "status": "advanced",
+      "home_id": "demo_001",
+      "revision": 5,
+      "minute": 5,
+      "simulated": true,
+      "data": {
+        "command_id": "tick1",
+        "elapsed": 5,
+        "unconsumed": 15,
+        "delta": {
+          "energy_kwh": 0.08475,
+          "cost_yuan": 0.05085
+        },
+        "total": {
+          "energy_kwh": 0.08475,
+          "cost_yuan": 0.05085
+        },
+        "rooms": {
+          "living": {
+            "temperature": 29.175732,
+            "brightness": 0,
+            "power": false,
+            "setpoint": null
+          },
+          "study": {
+            "temperature": 27.423991,
+            "brightness": 85,
+            "power": true,
+            "setpoint": 25
+          }
+        },
+        "events": [
+          {
+            "room": "living",
+            "sample_id": "D186",
+            "source": "RADHOME",
+            "observed_minute": 5,
+            "activity": "active",
+            "occupied": true,
+            "confidence": 1.0,
+            "transition": "坐到喝水",
+            "stale": false
+          }
+        ]
+      },
+      "error": null
+    }
+  },
+  {
+    "params": {
+      "name": "get_execution_feedback",
+      "arguments": {
+        "home_id": "demo_001",
+        "command_id": "c4"
+      }
+    },
+    "expected": {
+      "ok": true,
+      "status": "feedback",
+      "home_id": "demo_001",
+      "revision": 5,
+      "minute": 5,
+      "simulated": true,
+      "data": {
+        "receipt": {
+          "command_id": "c4",
+          "plan_id": "p1",
+          "room": "study",
+          "device": "ac",
+          "before": {
+            "temperature": 28,
+            "brightness": 85,
+            "power": true,
+            "setpoint": 24
+          },
+          "after": {
+            "temperature": 28,
+            "brightness": 85,
+            "power": true,
+            "setpoint": 25
+          },
+          "applied_revision": 4,
+          "applied_minute": 0,
+          "changed": true,
+          "real_device_calls": 0
+        },
+        "current": {
+          "device": {
+            "temperature": 27.423991,
+            "brightness": 85,
+            "power": true,
+            "setpoint": 25
+          },
+          "since_command": {
+            "energy_kwh": 0.08475,
+            "cost_yuan": 0.05085
+          }
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "params": {
+      "name": "get_home_state",
+      "arguments": {
+        "home_id": "demo_001",
+        "init": false
+      }
+    },
+    "expected": {
+      "ok": true,
+      "status": "snapshot",
+      "home_id": "demo_001",
+      "revision": 5,
+      "minute": 5,
+      "simulated": true,
+      "data": {
+        "rooms": {
+          "living": {
+            "temperature": 29.175732,
+            "brightness": 0,
+            "power": false,
+            "setpoint": null
+          },
+          "study": {
+            "temperature": 27.423991,
+            "brightness": 85,
+            "power": true,
+            "setpoint": 25
+          }
+        },
+        "tariff_yuan_per_kwh": 0.6,
+        "outdoor_c": 32,
+        "total": {
+          "energy_kwh": 0.08475,
+          "cost_yuan": 0.05085
+        }
+      },
+      "error": null
+    }
+  },
+  {
+    "params": {
+      "name": "get_radar_observation",
+      "arguments": {
+        "home_id": "demo_001",
+        "room": "living",
+        "expected_revision": 5
+      }
+    },
+    "expected": {
+      "ok": true,
+      "status": "observation",
+      "home_id": "demo_001",
+      "revision": 5,
+      "minute": 5,
+      "simulated": true,
+      "data": {
+        "room": "living",
+        "sample_id": "D186",
+        "source": "RADHOME",
+        "observed_minute": 5,
+        "activity": "active",
+        "occupied": true,
+        "confidence": 1.0,
+        "transition": "坐到喝水",
+        "stale": false
+      },
+      "error": null
+    }
+  }
+]
